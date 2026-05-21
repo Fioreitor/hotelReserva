@@ -1,0 +1,211 @@
+// Paleta de colores Ghost in the Shell / Táctico militar
+:root {
+  --bg-deep: #0a0b12; // Fondo oscuro industrial
+  --bg-panel: #11141f; // Fondo de paneles
+  --border-cyan: #00f0ff; // Cian Neón
+  --border-green: #39ff14; // Verde Neón (Sistema)
+  --border-magenta: #ff0055; // Magenta (Alerta/Acción)
+  --text-primary: #ffffff;
+  --text-secondary: #52628b; // Gris azulado militar
+  --font-terminal: 'Courier New', Courier, monospace;
+}
+
+.tactical-background {
+  --background: #0a0b12; // Aseguramos el fondo oscuro
+  font-family: 'Courier New', Courier, monospace;
+}
+
+// Estilos de la barra superior
+.tactical-toolbar {
+  --background: #11141f;
+  --border-color: #00f0ff;
+  border-bottom: 2px solid #00f0ff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.terminal-title {
+  color: #00f0ff;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 1.1rem;
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.6);
+}
+
+// Contenedor principal Flexbox (Dos columnas)
+.profile-container {
+  display: flex;
+  flex-direction: row; // Una columna al lado de la otra
+  gap: 15px; // Espacio entre las columnas
+  align-items: flex-start;
+  margin-top: 10px;
+
+  // Responsive: En pantallas pequeñas, colapsar a una columna
+  @media (max-width: 768px) {
+    flex-direction: column-reverse; // Imagen primero, datos después
+  }
+}
+
+// Columna de Datos (Izquierda)
+.data-column {
+  flex: 1; // Toma todo el espacio disponible
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+// Columna de Retrato (Derecha)
+.portrait-column {
+  flex: 0 0 auto; // No crece, mantiene su tamaño
+  width: 320px; // Tamaño fijo para el retrato táctico
+  
+  // Responsive: En pantallas pequeñas, toma todo el ancho
+  @media (max-width: 768px) {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+}
+
+// Estilos de Paneles Tácticos (Tarjetas con bordes detallados)
+.tactical-card {
+  --background: #11141f;
+  --border-color: #1f2438;
+  border: 1px solid #1f2438;
+  border-left: 4px solid; // Borde lateral del color del panel
+  border-radius: 4px;
+  margin: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  position: relative; // Para los pseudo-elementos de los tornillos
+
+  // Detalles de 'tornillos' mecánicos
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #1f2438;
+    border: 1px solid #2a314d;
+    border-radius: 50%;
+  }
+
+  // Tornillo superior derecho
+  &::before { top: 6px; right: 6px; }
+  // Tornillo inferior derecho
+  &::after { bottom: 6px; right: 6px; }
+
+  // Variaciones de color por panel
+  &.identity-panel { border-left-color: #00f0ff; }
+  &.spec-panel { border-left-color: #39ff14; }
+  &.contact-panel { border-left-color: #ff0055; }
+
+  ion-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px dashed #2a314d;
+    padding-bottom: 8px;
+  }
+}
+
+// Textos e Iconos Tácticos
+.panel-icon { font-size: 1.3rem; }
+.panel-title { font-size: 0.85rem; font-weight: bold; letter-spacing: 1px; }
+
+.terminal-text-large { font-size: 1.3rem; color: #ffffff; font-weight: bold; margin: 0; }
+.terminal-text-med { font-size: 1rem; color: #ffffff; margin: 0; }
+.terminal-text-small { font-size: 0.75rem; font-weight: bold; margin: 4px 0 0 0; }
+
+// Clases de Neón Táctico
+.cyan-neon { color: #00f0ff; text-shadow: 0 0 6px rgba(0, 240, 255, 0.6); }
+.green-neon { color: #39ff14; text-shadow: 0 0 6px rgba(57, 255, 20, 0.6); }
+.magenta-neon { color: #ff0055; text-shadow: 0 0 6px rgba(255, 0, 85, 0.6); }
+
+// Caja de Estado y Contacto
+.status-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+  
+  .pulse-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background-color: #39ff14;
+    box-shadow: 0 0 6px #39ff14;
+    animation: pulse 1.5s infinite ease-in-out;
+  }
+}
+
+// Input y Botón Táctico
+.tactical-input-item {
+  --background: #181b28;
+  --color: #ffffff;
+  border: 1px solid #2a314d;
+  border-radius: 4px;
+  --padding-top: 6px; --padding-bottom: 6px;
+  margin-bottom: 12px;
+
+  ion-label { color: #52628b !important; font-size: 0.7rem !important; transform: translateY(2px) !important; }
+  ion-input { font-size: 0.95rem; color: #ffffff; }
+}
+
+.tactical-btn {
+  font-weight: bold; letter-spacing: 2px;
+  height: 48px;
+  margin-top: 10px;
+
+  &.magenta-btn {
+    --background: #ff0055;
+    --background-activated: #ffffff; --color-activated: #0a0b12;
+    --box-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+  }
+}
+
+// Marco Táctico de la Imagen (Detalles mecánicos)
+.tactical-image-frame {
+  position: relative;
+  border: 2px solid #00f0ff;
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.3), 0 8px 18px rgba(0,0,0,0.5);
+  overflow: hidden; // Asegura que los detalles no salgan del marco
+
+  .operative-image {
+    width: 100%;
+    height: auto;
+    display: block; // Evita espacios inferiores no deseados
+    object-fit: cover; // Ajusta la imagen sin deformar
+  }
+
+  // Detalles visuales en las esquinas (los marcos negros con tornillos)
+  .frame-detail {
+    position: absolute;
+    width: 40px; height: 16px; // Forma del marco negro de tu imagen
+    background: #000000;
+    border: 1px solid #2a314d;
+    display: flex;
+    align-items: center; justify-content: center;
+
+    // Pseudo-elemento para el tornillo plateado central
+    ::after {
+      content: '';
+      position: absolute;
+      width: 6px; height: 6px;
+      background: #c0c0c0; // Tornillo plateado
+      border: 1px solid #000000;
+      border-radius: 50%;
+    }
+
+    // Posicionamiento de los 4 detalles mecánicos
+    &.top-left { top: -2px; left: -2px; border-radius: 0 0 4px 0; }
+    &.top-right { top: -2px; right: -2px; border-radius: 0 0 0 4px; }
+    &.bottom-left { bottom: -2px; left: -2px; border-radius: 0 4px 0 0; }
+    &.bottom-right { bottom: -2px; right: -2px; border-radius: 4px 0 0 0; }
+  }
+}
+
+// Animación de pulso para el estado
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.7; }
+}

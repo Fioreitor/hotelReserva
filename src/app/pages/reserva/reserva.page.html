@@ -1,0 +1,72 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="cyber-toolbar">
+    <ion-title class="cyber-title">SECTION_9 // RESERVA_HOTEL</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="cyber-content ion-padding">
+  <div class="cyber-box">
+    <div class="cyber-terminal-header">
+      <span class="pulse-dot"></span>
+      <p class="terminal-text">SYSTEM_STATUS: ONLINE // CORE_v4.26</p>
+    </div>
+
+    <form [formGroup]="reservaForm" (ngSubmit)="onReservar()">
+      
+      <div class="input-wrapper">
+        <ion-item lines="none" class="cyber-item">
+          <ion-icon name="person-outline" slot="start" class="cyber-icon"></ion-icon>
+          <ion-label position="stacked" class="cyber-label">ID_CLIENTE</ion-label>
+          <ion-input type="text" formControlName="nombreCliente" placeholder="Ingrese nombre completo..." class="cyber-input"></ion-input>
+        </ion-item>
+        <div class="error-cyber" *ngIf="f['nombreCliente'].touched && f['nombreCliente'].errors">
+          <span *ngIf="f['nombreCliente'].errors['required']">>> ERROR: CAMPO_REQUERIDO</span>
+        </div>
+      </div>
+
+      <div class="input-wrapper">
+        <ion-item lines="none" class="cyber-item">
+          <ion-icon name="calendar-outline" slot="start" class="cyber-icon"></ion-icon>
+          <ion-label position="stacked" class="cyber-label">FECHA_INGRESO</ion-label>
+          <ion-input type="date" [min]="fechaMinima" formControlName="fechaIngreso" class="cyber-input"></ion-input>
+        </ion-item>
+        <div class="error-cyber" *ngIf="f['fechaIngreso'].touched && f['fechaIngreso'].errors">
+          <span *ngIf="f['fechaIngreso'].errors['required']">>> ERROR: SELECCIONE_FECHA</span>
+          <span *ngIf="f['fechaIngreso'].errors['fechaInvalida']">>> ERROR: CRONOLOGÍA_INVÁLIDA</span>
+        </div>
+      </div>
+
+      <div class="input-wrapper">
+        <ion-item lines="none" class="cyber-item">
+          <ion-icon name="moon-outline" slot="start" class="cyber-icon"></ion-icon>
+          <ion-label position="stacked" class="cyber-label">CANTIDAD_NOCHES</ion-label>
+          <ion-input type="number" formControlName="numeroNoches" placeholder="Mínimo 01" class="cyber-input"></ion-input>
+        </ion-item>
+        <div class="error-cyber" *ngIf="f['numeroNoches'].touched && f['numeroNoches'].errors">
+          <span *ngIf="f['numeroNoches'].errors['required']">>> ERROR: INGRESE_VALOR</span>
+          <span *ngIf="f['numeroNoches'].errors['min']">>> ERROR: VALOR_MIN_DEBE_SER_01</span>
+        </div>
+      </div>
+
+      <div class="input-wrapper">
+        <ion-item lines="none" class="cyber-item">
+          <ion-icon name="bed-outline" slot="start" class="cyber-icon"></ion-icon>
+          <ion-label position="stacked" class="cyber-label">CÓDIGO_HABITACIÓN [3_DÍGITOS]</ion-label>
+          <ion-input type="text" maxlength="3" formControlName="numeroHabitacion" placeholder="Ej. 404" class="cyber-input"></ion-input>
+        </ion-item>
+        <div class="error-cyber" *ngIf="f['numeroHabitacion'].touched && f['numeroHabitacion'].errors">
+          <span *ngIf="f['numeroHabitacion'].errors['required']">>> ERROR: INGRESE_CÓDIGO</span>
+          <span *ngIf="f['numeroHabitacion'].errors['pattern']">>> ERROR: FORMATO_REQUERIDO_3_NÚMEROS</span>
+        </div>
+      </div>
+
+      <div class="ion-padding-top">
+        <button type="submit" [disabled]="reservaForm.invalid" class="cyber-btn">
+          <ion-icon name="checkmark-circle-outline" class="btn-icon"></ion-icon>
+          EJECUTAR_RESERVA
+        </button>
+      </div>
+
+    </form>
+  </div>
+</ion-content>
