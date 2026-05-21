@@ -1,0 +1,7 @@
+{
+  "name": "hotelReserva",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
